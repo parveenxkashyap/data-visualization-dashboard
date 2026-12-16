@@ -3,27 +3,37 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Interactive Data Visualization Dashboard built with Chart.js featuring sales, traffic, and device breakdown charts.">
     <title>Data Visualization Dashboard</title>
     <link rel="stylesheet" href="styles.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+    <script src="script.js" defer></script>
 </head>
 <body>
     <div class="dashboard-container">
         <header class="dashboard-header">
             <h1>Data Visualization Dashboard</h1>
+            <div class="dashboard-controls" style="margin-top: 0.75rem;">
+                <label for="periodFilter">Period:</label>
+                <select id="periodFilter" aria-label="Filter dashboard period">
+                    <option value="all">Jan – Jun (All)</option>
+                    <option value="q1">Q1 (Jan – Mar)</option>
+                    <option value="q2">Q2 (Apr – Jun)</option>
+                </select>
+            </div>
+            <p id="kpiSummary" aria-live="polite" style="margin-top: 0.5rem; font-size: 0.95rem;"></p>
         </header>
         <div class="charts-container">
             <div class="chart-item">
-                <canvas id="barChart"></canvas>
+                <canvas id="barChart" aria-label="Monthly Sales Bar Chart" role="img"></canvas>
             </div>
             <div class="chart-item">
-                <canvas id="lineChart"></canvas>
+                <canvas id="lineChart" aria-label="Website Traffic Line Chart" role="img"></canvas>
             </div>
             <div class="chart-item">
-                <canvas id="pieChart"></canvas>
+                <canvas id="pieChart" aria-label="Device Breakdown Pie Chart" role="img"></canvas>
             </div>
         </div>
     </div>
-    <script src="script.js"></script>
 </body>
 </html>
